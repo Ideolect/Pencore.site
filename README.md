@@ -1,6 +1,6 @@
-# Pencore demo
+# pencore.site
 
-The Pencore console, open to anyone, with a made-up company in it. Visitors look at every page; nobody can change anything.
+The Pencore website, and behind it the Pencore console, open to anyone, with a made-up company in it. Visitors look at every page; nobody can change anything.
 
 Pencore finds security weaknesses in a company's infrastructure and proves them on an isolated copy, never on the live system. This repository holds what puts its console on the web. The product itself is not here.
 
@@ -12,10 +12,13 @@ Pencore finds security weaknesses in a company's infrastructure and proves them 
 2. lets Pencore read the company in `sample/`, as it would read a real one,
 3. opens the console, and answers the public port.
 
+The website in `web/` is built into the same program and answers `/`. The map on it reads the same console.
+
 The numbers on the page are therefore what Pencore found in `sample/`. None is written by hand. Nothing is stored: each start reads the sample again.
 
 | Request | Answer |
 |---|---|
+| `/` and `/site/` | The website. It stores nothing; its form writes an email in the visitor's own mail app |
 | A page, or reading data with GET | Passed on with a viewer key that never leaves the container |
 | POST, PUT, PATCH, DELETE | Refused |
 | Sign-in, keys, members, exports, administration | Closed |
@@ -57,8 +60,8 @@ bash deploy/azure.sh delete
 
 ## Security
 
-Found a way to change something through the demo, or to reach a closed part? Write to mhdali@storive.in.
+Found a way to change something through the demo, or to reach a closed part? Write to startup@ideolect.site.
 
 ## Licence
 
-All rights reserved. See [LICENSE](LICENSE).
+All rights reserved. See [LICENSE](LICENSE). The font in `web/` is Mona Sans, under the [SIL Open Font License](web/mona-LICENSE.txt).

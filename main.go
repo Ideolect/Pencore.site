@@ -1,4 +1,4 @@
-// Command demo shows the Pencore console to anyone, read only, with a made-up company in it.
+// Command demo is pencore.site: the website at /, and the Pencore console behind it, read only, with a made-up company.
 //
 // It starts a private plane and console on loopback, lets Pencore read the sample company into them, and answers
 // the public port itself: pages and GET requests pass with a viewer key that never leaves this process, everything
@@ -9,6 +9,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"embed"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -32,8 +33,13 @@ const (
 	keep    = 30 * time.Second // how long an answer is reused, so many visitors cost the plane one request
 	maxKept = 400
 	maxBody = 8 << 20
-	banner  = `<p class="notice" id="demo-note">This is a live demo with a made-up company, Sample Bank. You can look at everything and change nothing.</p>`
+	banner  = `<p class="notice" id="demo-note">This is a live demo with a made-up company, Sample Bank. You can look at everything and change nothing. <a href="/#book">Book a demo for your own company</a></p>`
+	// policy holds for the website's own page; the console's pages bring theirs.
+	policy = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
 )
+
+//go:embed web
+var web embed.FS
 
 func main() {
 	if err := run(); err != nil {
@@ -142,7 +148,7 @@ func (d *door) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		_, _ = io.WriteString(w, "ok\n")
 		return
 	case "/":
-		http.Redirect(w, r, "/overview", http.StatusFound)
+		website(w, r, "index.html")
 		return
 	case "/v1/auth/methods":
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -154,6 +160,10 @@ func (d *door) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if path.Clean(r.URL.Path) != r.URL.Path || r.URL.RawPath != "" {
 		refuse(w, http.StatusForbidden, "write the address in its plain form")
+		return
+	}
+	if name, ok := strings.CutPrefix(r.URL.Path, "/site/"); ok {
+		website(w, r, name)
 		return
 	}
 	for _, c := range closed {
@@ -183,6 +193,26 @@ func (d *door) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodGet {
 		_, _ = w.Write(a.body)
 	}
+}
+
+// website answers with a file of the public website, which is built into this program.
+func website(w http.ResponseWriter, r *http.Request, name string) {
+	body, err := web.ReadFile("web/" + name)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	h := w.Header()
+	h.Set("Content-Security-Policy", policy)
+	h.Set("X-Content-Type-Options", "nosniff")
+	h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
+	h.Set("Strict-Transport-Security", "max-age=31536000")
+	h.Set("Cache-Control", "public, max-age=300")
+	if path.Ext(name) == ".woff2" {
+		h.Set("Content-Type", "font/woff2")
+		h.Set("Cache-Control", "public, max-age=604800")
+	}
+	http.ServeContent(w, r, name, time.Time{}, bytes.NewReader(body))
 }
 
 // quiet keeps a page's event line open and sends nothing on it but a sign of life: the sample does not change.

@@ -53,6 +53,17 @@ func TestTheDoorOnlyReads(t *testing.T) {
 			t.Errorf("%s = %d", p, w.Code)
 		}
 	}
+	for p, want := range map[string]string{"/": "text/html", "/site/site.css": "text/css", "/site/site.js": "javascript", "/site/icon.svg": "image/svg", "/site/mona.woff2": "font/woff2", "/site/share.png": "image/png", "/site/ways-wide.webp": "image/webp"} {
+		w := do("GET", p)
+		if w.Code != http.StatusOK || !strings.Contains(w.Header().Get("Content-Type"), want) || w.Body.Len() == 0 || w.Header().Get("Content-Security-Policy") != policy {
+			t.Errorf("%s = %d %v", p, w.Code, w.Header())
+		}
+	}
+	for _, p := range []string{"/site/", "/site/none.js", "/site/index.html/"} {
+		if w := do("GET", p); w.Code == http.StatusOK {
+			t.Errorf("%s = %d", p, w.Code)
+		}
+	}
 	if asked.Load() != 0 {
 		t.Fatalf("%d refused requests reached Pencore", asked.Load())
 	}

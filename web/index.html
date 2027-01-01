@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pencore: every way into your data, on one map</title>
+<meta name="description" content="Pencore reads your cloud, servers, code and identities, shows every route an outsider could take to your data, and names the step that closes the most of them. Open the live demo, no sign-up.">
+<link rel="canonical" href="https://pencore.site/">
+<meta property="og:title" content="Every way into your data, on one map">
+<meta property="og:description" content="Close the ways into a made-up bank yourself. Live demo, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pencore.site/">
+<meta property="og:image" content="https://pencore.site/site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04211f">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <header class="top">
+    <a class="name" href="/">Pencore<i>.</i></a>
+    <nav aria-label="Main">
+      <a href="#product">Product</a>
+      <a href="#covers">What it reads</a>
+      <a href="#how">How it works</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn solid small" href="#book">Book a demo</a>
+  </header>
+
+  <section class="pitch" aria-labelledby="title">
+    <h1 id="title">See every way in. Close the one that matters most.</h1>
+    <div>
+      <p class="lead">Pencore reads your cloud, servers, code and identities, and maps each route from the internet to your data.</p>
+      <p class="actions">
+        <a class="btn light" href="/overview">Open the live demo</a>
+        <a class="btn ghost" href="#book">Book a demo</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="board" aria-labelledby="board-title">
+    <div class="board-head">
+      <div>
+        <h2 id="board-title" aria-live="polite">Reading the ways into Sample Bank</h2>
+        <p id="board-note">Select a step to close it and see which routes end.</p>
+      </div>
+      <div class="board-do">
+        <button class="btn light small" id="next" type="button" disabled>Close the biggest step</button>
+        <a class="btn light small" id="won" href="#book" hidden>Map my company</a>
+        <button class="btn ghost small" id="reset" type="button" hidden>Start again</button>
+      </div>
+    </div>
+    <div class="map" id="map"><noscript><p>The map needs JavaScript. <a href="/ways">See the ways in as a list</a>.</p></noscript></div>
+    <p class="fine">Sample Bank is made up. Pencore found these routes in its files.</p>
+  </section>
+</div>
+
+<main id="main">
+  <section class="product" id="product" aria-labelledby="product-title">
+    <h2 id="product-title">Four questions every security team gets. One place to answer them.</h2>
+    <article>
+      <div><h3>How would they get in?</h3><p>Every route from the internet to your data, step by step. The step that most of them share stands on top.</p><a class="more" href="/ways">See the ways in</a></div>
+      <a class="shot" href="/ways" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="/site/ways-tall.webp" width="780" height="1040"><img src="/site/ways-wide.webp" width="1920" height="1200" alt="" loading="lazy"></picture></a>
+    </article>
+    <article>
+      <div><h3>What do we fix today?</h3><p>Every bug with the reason it matters. The ones attackers already use come first.</p><a class="more" href="/bugs">See the bugs</a></div>
+      <a class="shot" href="/bugs" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="/site/bugs-tall.webp" width="780" height="1040"><img src="/site/bugs-wide.webp" width="1920" height="1200" alt="" loading="lazy"></picture></a>
+    </article>
+    <article>
+      <div><h3>What could they take?</h3><p>Where sensitive data sits, what kind it is, and whether a route from outside reaches it.</p><a class="more" href="/data">See the data</a></div>
+      <a class="shot" href="/data" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="/site/data-tall.webp" width="780" height="1040"><img src="/site/data-wide.webp" width="1920" height="1200" alt="" loading="lazy"></picture></a>
+    </article>
+    <article>
+      <div><h3>What will the auditor find?</h3><p>Gaps against ISO 27001, SOC 2, PCI DSS, the DPDP Act and the CERT-In Directions, each with its evidence.</p><a class="more" href="/compliance">See the gaps</a></div>
+      <a class="shot" href="/compliance" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="/site/compliance-tall.webp" width="780" height="1040"><img src="/site/compliance-wide.webp" width="1920" height="1200" alt="" loading="lazy"></picture></a>
+    </article>
+  </section>
+
+  <section class="covers" id="covers" aria-labelledby="covers-title">
+    <h2 id="covers-title">Everything your company runs on, joined in one map</h2>
+    <dl>
+      <div><dt>Cloud</dt><dd>AWS identities, storage, open ports and logging. Google Cloud and Azure through a Prowler report.</dd></div>
+      <div><dt>Kubernetes and containers</dt><dd>Access rights, exposed services, privileged containers and images.</dd></div>
+      <div><dt>Code and pipelines</dt><dd>Secrets, dependencies, infrastructure as code, GitHub Actions, GitLab CI and Jenkins.</dd></div>
+      <div><dt>Servers and networks</dt><dd>Linux and Windows hosts, and who can reach whom between them.</dd></div>
+      <div><dt>People and access</dt><dd>Active Directory, Entra, Okta, Google Workspace and GitHub: missing second factors, old keys, too many rights.</dd></div>
+      <div><dt>Data</dt><dd>Databases, buckets and backups, the kind of data in each, and who can open it.</dd></div>
+    </dl>
+    <p class="honest">What Pencore has not read is marked as not read. It is never shown as safe.</p>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">It never touches your live systems</h2>
+    <ol>
+      <li><h3>Read</h3><p>Pencore looks at settings and code with read-only access, on your own machine.</p></li>
+      <li><h3>Prove</h3><p>A route counts as proven only after it worked on an isolated copy.</p></li>
+      <li><h3>Explain</h3><p>Each bug says how someone would use it and how far they would get.</p></li>
+      <li><h3>Decide</h3><p>Your team closes the step. The next check shows the route gone.</p></li>
+    </ol>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="book-title">
+    <div>
+      <h2 id="book-title">Your company has a map like this too</h2>
+      <p class="lead">See it with us on a free call. First the demo, then what Pencore would read in your setup. You install nothing for the call.</p>
+      <p>Pencore is free for every company right now. Every feature is included, and no card is asked for.</p>
+    </div>
+    <form id="ask" novalidate>
+      <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Company<input name="company" autocomplete="organization" maxlength="120" required></label>
+      <fieldset>
+        <legend>What do you run?</legend>
+        <label><input type="checkbox" name="runs" value="AWS">AWS</label>
+        <label><input type="checkbox" name="runs" value="Azure or Google Cloud">Azure or Google Cloud</label>
+        <label><input type="checkbox" name="runs" value="Kubernetes">Kubernetes</label>
+        <label><input type="checkbox" name="runs" value="Our own servers">Our own servers</label>
+        <label><input type="checkbox" name="runs" value="Windows or Active Directory">Windows or Active Directory</label>
+        <label><input type="checkbox" name="runs" value="Websites and apps">Websites and apps</label>
+      </fieldset>
+      <p class="problem" id="problem" role="alert"></p>
+      <button class="btn solid" type="submit">Write the email</button>
+      <p class="fine">This opens your mail app with the text ready. Nothing is sent or stored by this page.</p>
+      <div id="written" role="status" hidden>
+        <p>No mail app opened? Copy the text and send it to <a href="mailto:startup@ideolect.site">startup@ideolect.site</a>.</p>
+        <button class="btn quiet small" id="copy" type="button">Copy the text</button>
+      </div>
+      <noscript><p>Write to <a href="mailto:startup@ideolect.site">startup@ideolect.site</a>.</p></noscript>
+    </form>
+  </section>
+
+  <section class="questions" id="questions" aria-labelledby="questions-title">
+    <h2 id="questions-title">Questions</h2>
+    <div>
+      <details><summary>Can it break something in production?</summary><p>Pencore reads your systems and changes nothing in them. Attacks run only against an isolated copy, and that copy stops after the test.</p></details>
+      <details><summary>Where do our findings go?</summary><p>They stay on the machine where you run Pencore. It sends us no findings, reports or usage data.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing right now, for any company size. If that changes, this page will say so first.</p></details>
+      <details><summary>Can I run it today?</summary><p>Yes. It is one file with nothing else to install, and the attacks on a copy need Docker. You may run it on systems you own or have written permission to test. <a href="https://github.com/Ideolect/Pencore/releases">Get it from the releases page</a>.</p></details>
+      <details><summary>Is the demo real?</summary><p>The console and the findings are real. The company is not: Sample Bank is a set of files we wrote with mistakes in them. No attack was run on a copy for it, so the demo shows its bugs as found, not as proven.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="name" href="/">Pencore<i>.</i></a>
+  <ul>
+    <li><a href="/overview">Live demo</a></li>
+    <li><a href="https://github.com/Ideolect/Pencore">GitHub</a></li>
+    <li><a href="mailto:startup@ideolect.site">startup@ideolect.site</a></li>
+  </ul>
+  <p class="fine">© 2026 Ideolect. Use Pencore only on systems you own or are allowed to test.</p>
+</footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
 #   bash deploy/azure.sh                      build, send and open the demo; run again to repair or update it
 #   bash deploy/azure.sh domain pencore.site  connect your own domain with a free certificate
 #   bash deploy/azure.sh delete              remove everything this file made
-set -euo pipefail
+set -Eeuo pipefail
 SUB=${AZURE_SUBSCRIPTION_ID:?set AZURE_SUBSCRIPTION_ID}
 TENANT=${AZURE_TENANT_ID:?set AZURE_TENANT_ID}
 GROUP=pencore-demo
@@ -20,7 +20,7 @@ site=$(cd "$(dirname "$0")/.." && pwd)
 RUN=${RUN:-"bash deploy/azure.sh"}
 stop() { echo; echo "RUK GAYA: $*"; exit 1; }
 trap 'echo; echo "RUK GAYA: line $LINENO. Is screen ka screenshot bhejo."' ERR
-az() { docker run --rm -i -v "$W/login:/root/.azure" "$AZ" az "$@" --only-show-errors; }
+az() { docker run --rm -i --network host -v "$W/login:/root/.azure" "$AZ" az "$@" --only-show-errors; }
 
 command -v docker >/dev/null || stop "Docker nahi hai. Pehle: apt-get install -y docker.io"
 docker info >/dev/null 2>&1 || stop "Docker band hai. Pehle: systemctl start docker"
@@ -66,7 +66,7 @@ if [ "${1:-}" = domain ]; then
   echo "   Type $kind   Name $host   Value $value"
   echo "   Type TXT   Name $txt   Value $proof"
   echo
-  look() { curl -fsS -m 10 "https://dns.google/resolve?name=$1&type=$2" || true; }
+  look() { curl -fsS -m 10 "https://dns.google/resolve?name=$1&type=$2&cd=1&edns_client_subnet=8.8.4.0/24" || true; }
   ok=""
   for _ in $(seq 1 90); do
     if look "$D" "$kind" | grep -qF "$value" && look "asuid.$D" TXT | grep -qiF "$proof"; then ok=1; break; fi
@@ -88,7 +88,7 @@ echo "2/6 Pencore $RELEASE aur sample company"
 command -v gh >/dev/null || stop "gh nahi hai"
 rm -rf "$W/build"
 mkdir -p "$W/build/get"
-cp -r "$site/main.go" "$site/go.mod" "$site/Dockerfile" "$site/sample" "$W/build/"
+cp -r "$site/main.go" "$site/go.mod" "$site/Dockerfile" "$site/sample" "$site/web" "$W/build/"
 gh release download "$RELEASE" --repo Ideolect/Pencore --pattern pencore-linux-amd64 --pattern SHA256SUMS --dir "$W/build/get"
 (cd "$W/build/get" && grep ' \*\?pencore-linux-amd64$' SHA256SUMS | sha256sum -c --quiet -)
 mv "$W/build/get/pencore-linux-amd64" "$W/build/pencore"
@@ -98,10 +98,10 @@ tag=$(cd "$W/build" && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256
 echo "3/6 Image banata hoon aur yahin chala kar dekhta hoon"
 docker build --quiet --platform linux/amd64 -t "$APP:$tag" "$W/build" >/dev/null
 docker rm -f pencore-demo-try >/dev/null 2>&1 || true
-docker run -d --name pencore-demo-try --cpus 0.25 --memory 512m -p 127.0.0.1:28099:8080 "$APP:$tag" >/dev/null
+docker run -d --name pencore-demo-try --cpus 0.25 --memory 512m "$APP:$tag" >/dev/null
 good=""
 for _ in $(seq 1 60); do
-  if curl -fsS --noproxy '*' -m 5 http://127.0.0.1:28099/v1/overview 2>/dev/null | grep -q headline; then good=1; break; fi
+  if docker run --rm --network container:pencore-demo-try "$AZ" curl -fsS -m 5 http://127.0.0.1:8080/v1/overview 2>/dev/null | grep -q headline; then good=1; break; fi
   sleep 1
 done
 if [ -z "$good" ]; then docker logs --tail 20 pencore-demo-try; fi
