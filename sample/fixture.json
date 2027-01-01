@@ -1,0 +1,32 @@
+{
+  "name": "Sample Bank",
+  "sample_company": true,
+  "synthetic": true,
+  "files": [
+    {
+      "path": "cluster/cluster.yaml",
+      "source": "examples/vulnerable/cluster.yaml",
+      "sha256": "85c5a54e6c9f7561385dd6749154fdea374c05ba165e8bc07bf7d426a3939834"
+    },
+    {
+      "path": "cluster/app.yaml",
+      "source": "examples/vulnerable/app.yaml",
+      "sha256": "e3e42a28fccc7410e935a80bf2870e40c7b8d7b2a6139651072bd6cccb0b6474"
+    },
+    {
+      "path": "cluster/db.yaml",
+      "source": "examples/vulnerable/db.yaml",
+      "sha256": "ca616a3ce3a0ab740f2679e144b32cc8aa3b9ee4108ec0bf36fb9c56e1a68d21"
+    },
+    {
+      "path": "aws/sample-bank.snaws.json",
+      "source": "examples/aws/vulnerable/acme-shop.snaws.json",
+      "sha256": "6f1fe3d15e39bdbad01b3123117b9a45cade85501f239b8611616ff57cb85f6d"
+    },
+    {
+      "path": "data/customer-records.env",
+      "source": "synthetic (this demo's own file, not a testdata twin)",
+      "sha256": "29654fcd8562e883bc45836ed2b48c926d58e378d6873132b8b8b913991608bb"
+    }
+  ]
+}

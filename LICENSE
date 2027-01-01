@@ -1,0 +1,39 @@
+Pencore Licence, version 1.0
+
+Copyright (c) 2026 Mahammadali Palsaniya (Ideolect). All rights reserved.
+
+"Pencore" means the source code, documentation, data and binaries in this repository and in its releases, also
+published under its earlier name Securenetes. "Owner" means the copyright holder named above.
+
+Pencore is not open source. Its source is visible so that anyone can check what it does. Seeing it gives you no
+right in it except the ones below.
+
+1. What you may do. Free of charge, you may
+   (a) read the source code;
+   (b) build and run Pencore, unmodified, on systems you own or have written permission to test; and
+   (c) change a copy only to prepare a contribution to this repository, under CLA.md.
+
+2. What you may not do without the Owner's written permission. You may not
+   (a) copy, change, translate or build on Pencore, or any part of it, for any other purpose;
+   (b) publish, share, sell, rent, sublicense or otherwise distribute it, changed or not;
+   (c) offer it, or a product or service built from it, to anyone else, hosted or not; or
+   (d) remove or change a copyright or licence notice.
+
+3. Rights that stay as they are. Nothing here limits a right you have by law that cannot be waived, or a right that
+   GitHub's Terms of Service give its users for public repositories. Those rights do not extend section 1.
+
+4. Third-party material. Files that carry their own licence, and the libraries and tools Pencore uses, stay under
+   their own licences. This licence does not change them.
+
+5. Earlier versions. A version that was published under another licence stays available under that licence. See
+   NOTICE.
+
+6. Names. This licence gives no right to the names Pencore, Securenetes and Ideolect, or to their logos.
+
+7. Ending. Your rights under section 1 end if you break this licence.
+
+8. No warranty. Pencore is provided "as is", without warranty of any kind, express or implied, including fitness for a
+   particular purpose and non-infringement. As far as the law allows, the Owner is not liable for any claim, damage or
+   loss that comes from Pencore or its use.
+
+For permission or a commercial licence: mhdali@storive.in
