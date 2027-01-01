@@ -64,4 +64,4 @@ Found a way to change something through the demo, or to reach a closed part? Wri
 
 ## Licence
 
-All rights reserved. See [LICENSE](LICENSE). The font in `web/` is Mona Sans, under the [SIL Open Font License](web/mona-LICENSE.txt).
+All rights reserved. See [LICENSE](LICENSE). The fonts in `web/` are [Sora](web/sora-LICENSE.txt) and [JetBrains Mono](web/jetbrains-mono-LICENSE.txt), under the SIL Open Font License. The animations use [GSAP](https://gsap.com) under its [standard licence](https://gsap.com/standard-license), and the icons are from [Lucide](https://lucide.dev), under the ISC licence.

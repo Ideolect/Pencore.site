@@ -12,17 +12,20 @@
 <meta property="og:url" content="https://pencore.site/">
 <meta property="og:image" content="https://pencore.site/site/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#04211f">
+<meta name="theme-color" content="#140a0a">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/site/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/site/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site/site.css">
+<script src="/site/gsap.min.js" defer></script>
+<script src="/site/scrolltrigger.min.js" defer></script>
 <script src="/site/site.js" defer></script>
+<script src="/site/motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="hero">
-  <header class="top">
+<header class="top dark">
+  <div>
     <a class="name" href="/">Pencore<i>.</i></a>
     <nav aria-label="Main">
       <a href="#product">Product</a>
@@ -30,16 +33,18 @@
       <a href="#how">How it works</a>
       <a href="#questions">Questions</a>
     </nav>
-    <a class="btn solid small" href="#book">Book a demo</a>
-  </header>
+    <a class="btn outline" href="#book">Book a demo</a>
+  </div>
+</header>
 
+<div class="hero dark">
   <section class="pitch" aria-labelledby="title">
-    <h1 id="title">See every way in. Close the one that matters most.</h1>
+    <h1 id="title"><span>See every way in. </span><span>Close the one that matters most.</span></h1>
     <div>
       <p class="lead">Pencore reads your cloud, servers, code and identities, and maps each route from the internet to your data.</p>
       <p class="actions">
-        <a class="btn light" href="/overview">Open the live demo</a>
-        <a class="btn ghost" href="#book">Book a demo</a>
+        <a class="btn primary big" href="/overview">Open the live demo<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn outline big" href="#book">Book a demo</a>
       </p>
     </div>
   </section>
@@ -51,11 +56,12 @@
         <p id="board-note">Select a step to close it and see which routes end.</p>
       </div>
       <div class="board-do">
-        <button class="btn light small" id="next" type="button" disabled>Close the biggest step</button>
-        <a class="btn light small" id="won" href="#book" hidden>Map my company</a>
-        <button class="btn ghost small" id="reset" type="button" hidden>Start again</button>
+        <button class="btn primary" id="next" type="button" disabled>Close the biggest step</button>
+        <a class="btn primary" id="won" href="#book" hidden>Map my company</a>
+        <button class="btn outline" id="reset" type="button" hidden>Start again</button>
       </div>
     </div>
+    <div class="meter" id="meter" aria-hidden="true"></div>
     <div class="map" id="map"><noscript><p>The map needs JavaScript. <a href="/ways">See the ways in as a list</a>.</p></noscript></div>
     <p class="fine">Sample Bank is made up. Pencore found these routes in its files.</p>
   </section>
@@ -64,33 +70,35 @@
 <main id="main">
   <section class="product" id="product" aria-labelledby="product-title">
     <h2 id="product-title">Four questions every security team gets. One place to answer them.</h2>
+    <div class="tour"><div class="stops">
     <article>
-      <div><h3>How would they get in?</h3><p>Every route from the internet to your data, step by step. The step that most of them share stands on top.</p><a class="more" href="/ways">See the ways in</a></div>
+      <div><h3>How would they get in?</h3><p>Every route from the internet to your data, step by step. The step that most of them share stands on top.</p><a class="more" href="/ways">See the ways in<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
       <a class="shot" href="/ways" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="/site/ways-tall.webp" width="780" height="1040"><img src="/site/ways-wide.webp" width="1920" height="1200" alt="" loading="lazy"></picture></a>
     </article>
     <article>
-      <div><h3>What do we fix today?</h3><p>Every bug with the reason it matters. The ones attackers already use come first.</p><a class="more" href="/bugs">See the bugs</a></div>
+      <div><h3>What do we fix today?</h3><p>Every bug with the reason it matters. The ones attackers already use come first.</p><a class="more" href="/bugs">See the bugs<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
       <a class="shot" href="/bugs" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="/site/bugs-tall.webp" width="780" height="1040"><img src="/site/bugs-wide.webp" width="1920" height="1200" alt="" loading="lazy"></picture></a>
     </article>
     <article>
-      <div><h3>What could they take?</h3><p>Where sensitive data sits, what kind it is, and whether a route from outside reaches it.</p><a class="more" href="/data">See the data</a></div>
+      <div><h3>What could they take?</h3><p>Where sensitive data sits, what kind it is, and whether a route from outside reaches it.</p><a class="more" href="/data">See the data<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
       <a class="shot" href="/data" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="/site/data-tall.webp" width="780" height="1040"><img src="/site/data-wide.webp" width="1920" height="1200" alt="" loading="lazy"></picture></a>
     </article>
     <article>
-      <div><h3>What will the auditor find?</h3><p>Gaps against ISO 27001, SOC 2, PCI DSS, the DPDP Act and the CERT-In Directions, each with its evidence.</p><a class="more" href="/compliance">See the gaps</a></div>
+      <div><h3>What will the auditor find?</h3><p>Gaps against ISO 27001, SOC 2, PCI DSS, the DPDP Act and the CERT-In Directions, each with its evidence.</p><a class="more" href="/compliance">See the gaps<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
       <a class="shot" href="/compliance" tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="/site/compliance-tall.webp" width="780" height="1040"><img src="/site/compliance-wide.webp" width="1920" height="1200" alt="" loading="lazy"></picture></a>
     </article>
+    </div></div>
   </section>
 
   <section class="covers" id="covers" aria-labelledby="covers-title">
     <h2 id="covers-title">Everything your company runs on, joined in one map</h2>
     <dl>
-      <div><dt>Cloud</dt><dd>AWS identities, storage, open ports and logging. Google Cloud and Azure through a Prowler report.</dd></div>
-      <div><dt>Kubernetes and containers</dt><dd>Access rights, exposed services, privileged containers and images.</dd></div>
-      <div><dt>Code and pipelines</dt><dd>Secrets, dependencies, infrastructure as code, GitHub Actions, GitLab CI and Jenkins.</dd></div>
-      <div><dt>Servers and networks</dt><dd>Linux and Windows hosts, and who can reach whom between them.</dd></div>
-      <div><dt>People and access</dt><dd>Active Directory, Entra, Okta, Google Workspace and GitHub: missing second factors, old keys, too many rights.</dd></div>
-      <div><dt>Data</dt><dd>Databases, buckets and backups, the kind of data in each, and who can open it.</dd></div>
+      <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"/></svg>Cloud</dt><dd>AWS identities, storage, open ports and logging. Google Cloud and Azure through a Prowler report.</dd></div>
+      <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg>Kubernetes and containers</dt><dd>Access rights, exposed services, privileged containers and images.</dd></div>
+      <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>Code and pipelines</dt><dd>Secrets, dependencies, infrastructure as code, GitHub Actions, GitLab CI and Jenkins.</dd></div>
+      <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>Servers and networks</dt><dd>Linux and Windows hosts, and who can reach whom between them.</dd></div>
+      <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1"/><path d="M22 16v-1a3 3 0 0 0-3-3h-4"/><circle cx="16" cy="5" r="3"/><circle cx="8" cy="11" r="3"/></svg>People and access</dt><dd>Active Directory, Entra, Okta, Google Workspace and GitHub: missing second factors, old keys, too many rights.</dd></div>
+      <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Data</dt><dd>Databases, buckets and backups, the kind of data in each, and who can open it.</dd></div>
     </dl>
     <p class="honest">What Pencore has not read is marked as not read. It is never shown as safe.</p>
   </section>
@@ -105,13 +113,13 @@
     </ol>
   </section>
 
-  <section class="book" id="book" aria-labelledby="book-title">
+  <section class="book dark" id="book" aria-labelledby="book-title">
     <div>
       <h2 id="book-title">Your company has a map like this too</h2>
       <p class="lead">See it with us on a free call. First the demo, then what Pencore would read in your setup. You install nothing for the call.</p>
       <p>Pencore is free for every company right now. Every feature is included, and no card is asked for.</p>
     </div>
-    <form id="ask" novalidate>
+    <form class="light" id="ask" novalidate>
       <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
       <label>Company<input name="company" autocomplete="organization" maxlength="120" required></label>
       <fieldset>
@@ -124,11 +132,11 @@
         <label><input type="checkbox" name="runs" value="Websites and apps">Websites and apps</label>
       </fieldset>
       <p class="problem" id="problem" role="alert"></p>
-      <button class="btn solid" type="submit">Write the email</button>
+      <button class="btn primary big" type="submit">Write the email</button>
       <p class="fine">This opens your mail app with the text ready. Nothing is sent or stored by this page.</p>
       <div id="written" role="status" hidden>
         <p>No mail app opened? Copy the text and send it to <a href="mailto:startup@ideolect.site">startup@ideolect.site</a>.</p>
-        <button class="btn quiet small" id="copy" type="button">Copy the text</button>
+        <button class="btn outline" id="copy" type="button">Copy the text</button>
       </div>
       <noscript><p>Write to <a href="mailto:startup@ideolect.site">startup@ideolect.site</a>.</p></noscript>
     </form>
@@ -146,7 +154,8 @@
   </section>
 </main>
 
-<footer>
+<footer class="dark">
+  <div>
   <a class="name" href="/">Pencore<i>.</i></a>
   <ul>
     <li><a href="/overview">Live demo</a></li>
@@ -154,6 +163,8 @@
     <li><a href="mailto:startup@ideolect.site">startup@ideolect.site</a></li>
   </ul>
   <p class="fine">© 2026 Ideolect. Use Pencore only on systems you own or are allowed to test.</p>
+  </div>
+  <p class="giant" aria-hidden="true">Pencore<i>.</i></p>
 </footer>
 </body>
 </html>

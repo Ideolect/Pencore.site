@@ -59,53 +59,98 @@ function draw(gates) {
     g.kind = g.n > 1 ? `${kind}, ${ways(g.n)}` : kind;
     g.button.append(make("b", "", what), " ", g.small);
     g.button.addEventListener("click", () => { g.closed = !g.closed; show(gates); });
+    // Pointing at a step picks its own routes out of the rest.
+    const look = (on) => { host.classList.toggle("look", on); for (const l of g.lines) for (const el of [l.into, l.out]) el.classList.toggle("hot", on); };
+    for (const e of ["pointerenter", "focus"]) g.button.addEventListener(e, () => look(!g.closed));
+    for (const e of ["pointerleave", "blur", "click"]) g.button.addEventListener(e, () => look(false));
     steps.append(g.button);
     g.lines = g.ends.map((end) => {
       if (!reach.has(end)) {
-        const [k, n] = name(end), el = make("div", "end");
-        el.append(make("b", "", n), " ", make("small", "", k || "Full control"));
-        reach.set(end, { el, ways: [] });
+        const [k, n] = name(end), el = make("div", "end"), kind = k || "Full control", small = make("small", "", kind);
+        el.append(make("b", "", n), " ", small);
+        reach.set(end, { el, small, kind, ways: [] });
       }
-      const line = { end, into: svg("path", { class: "into" }), out: svg("path", { class: "out" }), pulse: svg("path", { class: "pulse", pathLength: "100" }) };
+      const line = { end, bed: svg("path", { class: "bed" }), into: svg("path", { class: "into", pathLength: "100" }), out: svg("path", { class: "out", pathLength: "100" }), pulse: svg("path", { class: "pulse", pathLength: "100" }) };
       reach.get(end).ways.push(g);
-      lines.append(line.into, line.out, line.pulse);
+      lines.append(line.bed, line.into, line.out, line.pulse);
       return line;
     });
   }
   ends.append(...[...reach.values()].map((r) => r.el));
   host.replaceChildren(lines, net, steps, ends);
   gates.reach = reach;
+  $("meter").replaceChildren(...gates.flatMap((g) => g.ends.map(() => make("i"))));
   // place lays the lines between the boxes wherever the page has put them.
   const place = () => {
-    const box = host.getBoundingClientRect(), at = (el) => el.getBoundingClientRect(), dot = at(net.querySelector(".source"));
-    lines.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
-    const x0 = dot.right - box.left - dot.width / 2, y0 = dot.top - box.top + dot.height / 2, used = new Map();
+    // Offsets, not rectangles: a box that is still sliding in must be measured where it will rest.
+    const at = (el) => ({ left: el.offsetLeft + el.offsetParent.offsetLeft, top: el.offsetTop + el.offsetParent.offsetTop, width: el.offsetWidth, height: el.offsetHeight });
+    const dot = at(net.querySelector(".source")), x0 = dot.left + dot.width / 2, y0 = dot.top + dot.height / 2, used = new Map();
+    lines.setAttribute("viewBox", `0 0 ${host.offsetWidth} ${host.offsetHeight}`);
     const curve = (x1, y1, x2, y2) => `C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
     for (const g of gates) {
-      const s = at(g.button), left = s.left - box.left, right = s.right - box.left;
+      const s = at(g.button), left = s.left, right = s.left + s.width;
       g.lines.forEach((line, i) => {
-        const y = s.top - box.top + (s.height * (i + 1)) / (g.n + 1), r = reach.get(line.end), e = at(r.el), k = (used.get(line.end) || 0) + 1;
+        const y = s.top + (s.height * (i + 1)) / (g.n + 1), r = reach.get(line.end), e = at(r.el), k = (used.get(line.end) || 0) + 1;
         used.set(line.end, k);
-        const x3 = e.left - box.left, y3 = e.top - box.top + (e.height * k) / (r.ways.length + 1);
+        const x3 = e.left, y3 = e.top + (e.height * k) / (r.ways.length + 1);
         const into = `M${x0} ${y0}${curve(x0, y0, left, y)}`, out = `${curve(right, y, x3, y3)}`;
         line.into.setAttribute("d", into);
         line.out.setAttribute("d", `M${right} ${y}${out}`);
-        line.pulse.setAttribute("d", `${into}L${right} ${y}${out}`);
+        for (const el of [line.pulse, line.bed]) el.setAttribute("d", `${into}L${right} ${y}${out}`);
       });
     }
   };
   new ResizeObserver(place).observe(host);
   document.fonts.ready.then(place);
+  place();
   show(gates);
+  arrive(gates, host);
+}
+
+const moves = () => window.gsap && matchMedia("(prefers-reduced-motion: no-preference)").matches;
+let first, pulses; // the opening scene, and the lights that run along the open ways
+
+// arrive draws the map from the internet inwards. A visitor who acts before the end gets the finished map at once.
+function arrive(gates, host) {
+  if (!moves()) return;
+  const of = (part) => gates.flatMap((g) => g.lines.map((l) => l[part]));
+  const end = () => { host.classList.remove("intro"); first = null; run(gates); };
+  pulses?.kill();
+  host.classList.add("intro");
+  first = gsap.timeline({ defaults: { ease: "expo.out", duration: .7 }, onComplete: end })
+    .from(host.querySelector(".source"), { scale: 0, ease: "back.out(2.5)" }, 0)
+    .from("#meter i", { scaleX: 0, transformOrigin: "left", duration: .4, stagger: .03 }, 0)
+    .fromTo(of("into"), { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: .9, ease: "power2.inOut", stagger: .04, clearProps: "strokeDashoffset" }, .1)
+    .from(gates.map((g) => g.button), { opacity: 0, x: -18, stagger: .05, clearProps: "transform,opacity" }, .3)
+    .fromTo(of("out"), { strokeDashoffset: 101 }, { strokeDashoffset: 0, duration: .9, ease: "power2.inOut", stagger: .04, clearProps: "strokeDashoffset" }, .7)
+    .from([...gates.reach.values()].map((r) => r.el), { opacity: 0, x: -18, stagger: .06, clearProps: "transform,opacity" }, 1.1);
+}
+
+// run sends a light along every open way, twice, and then rests.
+function run(gates) {
+  pulses?.kill();
+  const all = gates.flatMap((g) => g.lines.map((l) => l.pulse)), open = gates.filter((g) => !g.closed).flatMap((g) => g.lines.map((l) => l.pulse));
+  if (!moves()) return;
+  gsap.set(all, { opacity: 0 });
+  if (!open.length) return;
+  pulses = gsap.timeline({ delay: .3 })
+    .set(open, { opacity: 1 })
+    .fromTo(open, { strokeDashoffset: 3 }, { strokeDashoffset: -101, duration: 1.7, ease: "power1.inOut", stagger: { amount: .6 }, repeat: 1 })
+    .set(open, { opacity: 0 });
 }
 
 function show(gates) {
+  first?.progress(1);
   for (const g of gates) {
     g.button.setAttribute("aria-pressed", String(g.closed));
     g.small.textContent = g.closed ? (g.n > 1 ? `Closed, ${ways(g.n)} end here` : "Closed") : g.kind;
-    for (const l of g.lines) for (const el of [l.into, l.out, l.pulse]) el.classList.toggle("shut", g.closed);
+    for (const l of g.lines) for (const el of [l.into, l.out]) el.classList.toggle("shut", g.closed);
   }
-  for (const r of gates.reach.values()) r.el.classList.toggle("safe", r.ways.every((g) => g.closed));
+  for (const r of gates.reach.values()) {
+    const safe = r.ways.every((g) => g.closed);
+    r.el.classList.toggle("safe", safe);
+    r.small.textContent = safe ? "No way left" : r.kind;
+  }
   const total = gates.reduce((n, g) => n + g.n, 0), shut = gates.filter((g) => g.closed), left = total - shut.reduce((n, g) => n + g.n, 0);
   const done = `${shut.length} ${shut.length === 1 ? "step" : "steps"} closed`;
   $("board-title").textContent = !shut.length ? `${ways(total)} into Sample Bank` : left ? `${ways(left)} left, ${done}` : `No way in left, ${done}`;
@@ -115,10 +160,15 @@ function show(gates) {
   $("won").hidden = left > 0;
   $("next").textContent = shut.length ? "Close the next one" : "Close the biggest step";
   $("reset").hidden = !shut.length;
-  const host = $("map");
-  host.classList.remove("moving");
-  void host.getBoundingClientRect(); // start the pulses again after each change; they stop by themselves
-  host.classList.add("moving");
+  // The meter has one mark for each way; the newly closed ones turn one after the other.
+  let n = 0;
+  [...$("meter").children].forEach((mark, i) => {
+    const closed = i < total - left;
+    mark.style.setProperty("--n", closed !== mark.classList.contains("shut") ? n++ : 0);
+    mark.classList.toggle("shut", closed);
+  });
+  $("map").closest(".board").classList.toggle("won", !left);
+  run(gates);
 }
 
 async function load() {
@@ -143,6 +193,7 @@ async function load() {
     $("board-title").textContent = "The map did not load";
     $("board-note").textContent = "Load the page again, or open the live demo.";
     $("map").hidden = true;
+    $("meter").hidden = true;
     $("next").hidden = true;
   }
 }
